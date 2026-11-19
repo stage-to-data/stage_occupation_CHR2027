@@ -1,0 +1,20 @@
+{
+  "schema_version": 3,
+  "dataset_version": "reproduced_poses",
+  "sample_path": "metadata/pose_extraction_manifest.csv",
+  "segmentation": {
+    "prompts": ["person", "screen"],
+    "resolution": 1008,
+    "confidence_threshold": 0.5
+  },
+  "body": {
+    "hf_repo_id": "facebook/sam-3d-body-vith",
+    "detector_name": null,
+    "segmentor_name": null,
+    "fov_name": "moge2",
+    "device": "cuda",
+    "inference_type": "body",
+    "use_mask": true
+  },
+  "labels": {"screen_tolerance_px": 5.0}
+}
