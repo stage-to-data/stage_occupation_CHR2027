@@ -1,0 +1,13 @@
+# Template only: exact GPU environment pins are deferred; this is not a lock.
+# This file does not install VGGT, SAM3, SAM 3D Body, MoGe2 or CUDA PyTorch.
+# Both inspected VGGT and SAM3 require NumPy<2, unlike environment-analysis.yml.
+# Resolve the chosen backends separately; see docs/inference.md.
+name: stage_occupation_inference
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -e .[photo-processing]
+      - ipykernel

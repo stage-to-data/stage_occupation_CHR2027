@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stage-occupation"
+version = "0.1.0"
+license = "MIT"
+description = "Research companion for stage occupation analysis of performing-arts photographs"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy", "pandas", "scipy", "statsmodels", "patsy", "scikit-learn",
+  "matplotlib", "seaborn", "plotly", "ipywidgets", "ipython", "pyarrow",
+  "Pillow", "openpyxl", "tqdm",
+]
+
+[project.optional-dependencies]
+notebooks = ["ipykernel", "jupyterlab"]
+test = ["pytest>=8.2", "nbformat"]
+test-reference = ["pytest>=8.2", "nbformat", "torch", "roma"]
+photo-processing = ["PyYAML", "pycocotools"]
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["perf_analytics*", "experiments", "experiments.stage_floor*", "experiments.pose_dataset*"]
+exclude = ["tests*", "external*", "data*", "results*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+"experiments.pose_dataset" = ["config.example.json", "README.md"]
